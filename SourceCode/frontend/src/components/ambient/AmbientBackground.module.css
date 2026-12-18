@@ -1,0 +1,261 @@
+.ambient {
+  --amb-strength: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroImage {
+  position: absolute;
+  inset: -15%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(70px) saturate(1.4);
+  opacity: 0.28;
+  transform: scale(1.12) translateY(var(--amb-parallax, 0px));
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 5, calc(0.62 - var(--amb-strength, 1) * 0.22));
+  transition: background 0.4s ease;
+}
+
+.edgeGlow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(140px, 18vw, 320px);
+  filter: blur(40px);
+  opacity: calc(var(--amb-intensity, 0.8) * var(--amb-strength, 1) * 0.35);
+  mix-blend-mode: screen;
+  transition: opacity 0.4s ease;
+}
+
+.edgeGlowLeft {
+  left: -8%;
+  background: linear-gradient(90deg, var(--amb-1, #C8342F) 0%, transparent 100%);
+}
+
+.edgeGlowRight {
+  right: -8%;
+  background: linear-gradient(270deg, var(--amb-2, #D98A2B) 0%, transparent 100%);
+}
+
+.blob {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: calc(var(--amb-intensity, 0.8) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * var(--amb-strength, 1) * 0.8);
+  will-change: transform, opacity;
+}
+
+.blob1 {
+  background: radial-gradient(circle, var(--amb-1, #C8342F) 0%, transparent 65%);
+  top: -22%;
+  left: -14%;
+  transform: translateY(calc(var(--amb-parallax, 0px) * 0.4));
+}
+
+.blob2 {
+  background: radial-gradient(circle, var(--amb-2, #D98A2B) 0%, transparent 65%);
+  bottom: -28%;
+  right: -16%;
+  transform: translateY(calc(var(--amb-parallax, 0px) * -0.6));
+}
+
+.blob3 {
+  background: radial-gradient(circle, var(--amb-3, #1F8A82) 0%, transparent 70%);
+  top: 28%;
+  right: 18%;
+  transform: translateY(calc(var(--amb-parallax, 0px) * 0.25));
+}
+
+/* ---- drift (guitars): slow circling, shifting which color leads ---- */
+
+@keyframes ambDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -5%) scale(1.08); }
+}
+
+.motion_drift .blob1 { animation: ambDrift 18s ease-in-out infinite; }
+.motion_drift .blob2 { animation: ambDrift 23s ease-in-out infinite reverse; }
+.motion_drift .blob3 { animation: ambDrift 27s ease-in-out infinite; }
+
+/* ---- scan (strings): hologram scanline + gentle drift ---- */
+
+.motion_scan .blob1,
+.motion_scan .blob2,
+.motion_scan .blob3 {
+  animation: ambDrift 24s ease-in-out infinite;
+}
+
+@keyframes ambScan {
+  0% { transform: translateY(-30%); opacity: 0; }
+  12% { opacity: calc(var(--amb-intensity, 0.75) * var(--amb-strength, 1) * 0.35); }
+  50% { opacity: calc(var(--amb-intensity, 0.75) * var(--amb-strength, 1) * 0.15); }
+  88% { opacity: calc(var(--amb-intensity, 0.75) * var(--amb-strength, 1) * 0.35); }
+  100% { transform: translateY(130%); opacity: 0; }
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 32%;
+  background: linear-gradient(180deg, transparent, var(--amb-1, #2FB7C9), transparent);
+  animation: ambScan 7s linear infinite;
+}
+
+/* ---- breathe (winds): slow sun-like pulse ---- */
+
+@keyframes ambBreathe {
+  0%, 100% { opacity: calc(var(--amb-intensity, 0.85) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.3); transform: scale(1); }
+  50% { opacity: calc(var(--amb-intensity, 0.85) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.55); transform: scale(1.1); }
+}
+
+.motion_breathe .blob1,
+.motion_breathe .blob2,
+.motion_breathe .blob3 {
+  animation: ambBreathe 6s ease-in-out infinite;
+}
+
+/* ---- flicker (pianos-keys): fire flicker + drifting embers ---- */
+
+@keyframes ambFlicker {
+  0%, 100% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.4); }
+  18% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.24); }
+  34% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.48); }
+  52% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.28); }
+  70% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.5); }
+  86% { opacity: calc(var(--amb-intensity, 0.9) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.3); }
+}
+
+.motion_flicker .blob1 { animation: ambFlicker 2.3s ease-in-out infinite; }
+.motion_flicker .blob2 { animation: ambFlicker 3.1s ease-in-out infinite reverse; }
+.motion_flicker .blob3 { animation: ambFlicker 1.9s ease-in-out infinite; }
+
+@keyframes ambEmber {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 0.75; }
+  100% { transform: translateY(-160px) scale(0.35); opacity: 0; }
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+}
+
+.ember {
+  position: absolute;
+  bottom: 8%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--amb-2, #E8622F);
+  box-shadow: 0 0 6px 1px var(--amb-2, #E8622F);
+  animation-name: ambEmber;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ---- thump (amps-audio): low pulse like a speaker cone ---- */
+
+@keyframes ambThump {
+  0%, 100% { opacity: calc(var(--amb-intensity, 0.8) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.35); transform: scale(1); }
+  10% { opacity: calc(var(--amb-intensity, 0.8) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.58); transform: scale(1.07); }
+  22% { opacity: calc(var(--amb-intensity, 0.8) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.35); transform: scale(1); }
+}
+
+.motion_thump .blob1,
+.motion_thump .blob2,
+.motion_thump .blob3 {
+  animation: ambThump 2.8s ease-in-out infinite;
+}
+
+/* ---- conic (vinyl-tapes-cds): rotating chrome/brass sheen ---- */
+
+@keyframes ambSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.motion_conic .blob1,
+.motion_conic .blob2 {
+  animation: ambDrift 26s ease-in-out infinite;
+}
+
+.blobConic {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(from 0deg, var(--amb-1, #C9C9D1), var(--amb-2, #B8923A), var(--amb-3, #6B6B74), var(--amb-1, #C9C9D1));
+  opacity: calc(var(--amb-intensity, 0.7) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.3);
+  animation: ambSpin 34s linear infinite;
+  mix-blend-mode: screen;
+}
+
+/* ---- glitch (apparel): rare, subtle RGB-split flicker ---- */
+
+@keyframes ambGlitchR {
+  0%, 92%, 100% { transform: translate(0, 0); opacity: calc(var(--amb-intensity, 0.65) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.3); }
+  93%, 95% { transform: translate(3px, 0); opacity: calc(var(--amb-intensity, 0.65) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.48); }
+  94% { transform: translate(-2px, 0); }
+}
+
+@keyframes ambGlitchB {
+  0%, 92%, 100% { transform: translate(0, 0); opacity: calc(var(--amb-intensity, 0.65) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.3); }
+  93%, 95% { transform: translate(-3px, 0); opacity: calc(var(--amb-intensity, 0.65) * var(--amb-scroll-opacity, 1) * var(--amb-strength, 1) * 0.48); }
+  94% { transform: translate(2px, 0); }
+}
+
+.motion_glitch .blob1 { animation: ambGlitchR 6s steps(1, end) infinite; }
+.motion_glitch .blob2 { animation: ambGlitchB 6s steps(1, end) infinite; }
+
+/* ---- calm (collectibles-gifts): barely-there drift ---- */
+
+.motion_calm .blob1,
+.motion_calm .blob2,
+.motion_calm .blob3 {
+  animation: ambDrift 40s ease-in-out infinite;
+}
+
+/* ---- tab hidden: freeze every per-theme animation ---- */
+
+:global(.heroPaused).ambient .blob,
+:global(.heroPaused).ambient .ember,
+:global(.heroPaused).ambient .scanline,
+:global(.heroPaused).ambient .blobConic {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage {
+    transform: scale(1.12);
+  }
+
+  .blob,
+  .ember,
+  .scanline,
+  .blobConic {
+    animation: none !important;
+  }
+
+  .blob1,
+  .blob2,
+  .blob3 {
+    transform: none;
+    opacity: calc(var(--amb-intensity, 0.8) * var(--amb-strength, 1) * 0.8);
+  }
+}
+
+@media (max-width: 700px) {
+  .blob {
+    width: 95vmax;
+    height: 95vmax;
+  }
+}

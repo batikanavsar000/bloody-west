@@ -1,0 +1,134 @@
+.stage {
+  position: absolute;
+  right: 4%;
+  bottom: -16%;
+  height: 150%;
+  aspect-ratio: 928 / 1310;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 16%, #000 94%, transparent 100%),
+    linear-gradient(0deg, transparent 0, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 16%, #000 94%, transparent 100%),
+    linear-gradient(0deg, transparent 0, #000 14%);
+  mask-composite: intersect;
+}
+
+.stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flame {
+  mix-blend-mode: screen;
+  filter: url(#pianosFire);
+  transform-origin: 50% 80%;
+  animation: flick 2.6s ease-in-out infinite;
+}
+
+.flame2 {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  filter: url(#pianosFire2) blur(1px);
+  animation: flick2 1.9s ease-in-out infinite reverse;
+}
+
+@keyframes flick {
+  0%, 100% {
+    filter: url(#pianosFire) brightness(1);
+  }
+  25% {
+    filter: url(#pianosFire) brightness(1.18);
+  }
+  50% {
+    filter: url(#pianosFire) brightness(0.92);
+  }
+  75% {
+    filter: url(#pianosFire) brightness(1.1);
+  }
+}
+
+@keyframes flick2 {
+  0%, 100% {
+    filter: url(#pianosFire2) blur(1px) brightness(1);
+  }
+  25% {
+    filter: url(#pianosFire2) blur(1px) brightness(1.18);
+  }
+  50% {
+    filter: url(#pianosFire2) blur(1px) brightness(0.92);
+  }
+  75% {
+    filter: url(#pianosFire2) blur(1px) brightness(1.1);
+  }
+}
+
+.glow {
+  position: absolute;
+  left: 30%;
+  top: 20%;
+  width: 70%;
+  height: 55%;
+  background: radial-gradient(ellipse, rgba(255, 140, 40, 0.35), transparent 65%);
+  mix-blend-mode: screen;
+  animation: glow 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.embers i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 6px 2px rgba(255, 140, 40, 0.8);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), -160px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .flame2, .glow, .embers i {
+    animation: none;
+    filter: none;
+  }
+  .flame2, .embers {
+    display: none;
+  }
+}
+
+:global(.heroPaused) .flame,
+:global(.heroPaused) .flame2,
+:global(.heroPaused) .glow,
+:global(.heroPaused) .embers i {
+  animation-play-state: paused;
+}
+
+@media (max-width: 700px) {
+  .stage {
+    right: -20%;
+  }
+}

@@ -1,0 +1,74 @@
+.stage {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brick {
+  position: absolute;
+  animation: drop 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes drop {
+  0%, 50% {
+    transform: none;
+    opacity: 1;
+  }
+  56% {
+    transform: translate(-3px, -10px) rotate(-10deg);
+    filter: drop-shadow(0 10px 6px rgba(0, 0, 0, 0.6));
+  }
+  74% {
+    transform: translate(var(--dx), 240px) rotate(var(--rot));
+    opacity: 0;
+  }
+  75% {
+    transform: translate(0, -160px) rotate(0);
+    opacity: 0;
+  }
+  88% {
+    transform: translate(0, 3px);
+    opacity: 1;
+  }
+  92% {
+    transform: translate(0, -5px) scale(1.06);
+  }
+  96%, 100% {
+    transform: none;
+  }
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 68% 40%, rgba(255, 220, 200, 0.1), transparent 55%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brick {
+    animation: none;
+  }
+}
+
+:global(.heroPaused) .brick {
+  animation-play-state: paused;
+}
+
+@media (max-width: 700px) {
+  .stage {
+    right: -30%;
+  }
+}

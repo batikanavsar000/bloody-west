@@ -1,0 +1,35 @@
+/* ===== Bloody West cinematic intro =====
+   Ported from the reference intro.css almost unchanged. These selectors must
+   stay global (not a CSS module): #bw-intro is created by introEngine.js
+   directly in the DOM, and body.bwi-playing targets <body> from outside
+   React's own tree. */
+#bw-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;color:#EDE3D1}
+#bw-intro .bwi-bg{position:absolute;inset:0;
+  background:
+    radial-gradient(60% 45% at 50% 0%,rgba(155,32,30,.16),transparent 70%),
+    radial-gradient(ellipse at 50% 46%,#1c0907 0%,#0b0605 48%,#000 100%)}
+#bw-intro .bwi-stage{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#bw-intro .bwi-goo{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bw-intro .bwi-flash{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,90,70,.55) 0%,rgba(200,52,47,.22) 22%,transparent 60%);
+  mix-blend-mode:screen;opacity:0;will-change:opacity}
+#bw-intro .bwi-logo{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#bw-intro .bwi-logo svg,#bw-intro .bwi-logo .bwi-glow{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bw-intro .bwi-glow{filter:blur(22px) brightness(1.6);opacity:0;will-change:opacity}
+#bw-intro .bwi-tag{position:absolute;left:0;right:0;text-align:center;font:clamp(11px,1.25vw,15px) Anton,Impact,sans-serif;
+  letter-spacing:.55em;text-transform:uppercase;color:#B8923A;opacity:0;will-change:opacity,transform;padding-left:.55em}
+#bw-intro .bwi-grain{position:absolute;inset:-50%;opacity:.11;mix-blend-mode:overlay;pointer-events:none;
+  animation:bwi-grain .5s steps(5) infinite}
+@keyframes bwi-grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-4%,-3%)}80%{transform:translate(6%,5%)}}
+#bw-intro .bwi-bar{position:absolute;left:0;right:0;height:9vh;background:#000;will-change:transform}
+#bw-intro .bwi-bar.t{top:0}#bw-intro .bwi-bar.b{bottom:0}
+#bw-intro .bwi-skip{position:absolute;right:22px;bottom:calc(9vh + 14px);background:none;border:1px solid rgba(237,227,209,.25);
+  color:rgba(237,227,209,.7);font:12px "DM Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:4px;cursor:pointer}
+#bw-intro .bwi-skip:hover,#bw-intro .bwi-skip:focus-visible{color:#EDE3D1;border-color:#C8342F;outline:none}
+body.bwi-playing{overflow:hidden}
+body.bwi-playing>*:not(#bw-intro){transform:scale(var(--bwi-page,1));transform-origin:50% 0}
+body.bwi-playing [data-header-logo]{opacity:0}
+
+@media (prefers-reduced-motion: reduce) {
+  #bw-intro .bwi-logo { transition: none; }
+}

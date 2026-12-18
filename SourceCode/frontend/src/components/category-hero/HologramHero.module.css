@@ -1,0 +1,120 @@
+.stage {
+  position: absolute;
+  right: 18%;
+  top: 0;
+  height: 112%;
+  aspect-ratio: 736 / 977;
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 55% 90%;
+}
+
+.base {
+  animation: sway 4.2s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+.echo {
+  mix-blend-mode: screen;
+  animation: sway 4.2s ease-in-out infinite alternate;
+}
+
+.e1 {
+  z-index: 2;
+  opacity: 0.6;
+  filter: hue-rotate(60deg) blur(0.6px);
+  animation-delay: -0.45s;
+}
+
+.e2 {
+  z-index: 1;
+  opacity: 0.42;
+  filter: hue-rotate(140deg) blur(1.2px);
+  animation-delay: -0.9s;
+}
+
+.e3 {
+  z-index: 0;
+  opacity: 0.26;
+  filter: hue-rotate(220deg) blur(2px);
+  animation-delay: -1.35s;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-18px) rotate(-1.6deg);
+  }
+  100% {
+    transform: translateX(18px) rotate(1.6deg);
+  }
+}
+
+/* Reference demo masks the scanline sweep with a bespoke alpha mask image
+   that wasn't among the provided assets; the base photo's own alpha
+   channel is used instead as a close approximation. */
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 4px);
+  animation: scan 6s linear infinite;
+  -webkit-mask-image: var(--scan-mask);
+  mask-image: var(--scan-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+@keyframes scan {
+  to {
+    background-position: 0 120px;
+  }
+}
+
+.flicker {
+  animation: flick 7s steps(1) infinite;
+}
+
+@keyframes flick {
+  0%, 96%, 100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.75;
+  }
+  98% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base, .echo, .scan, .flicker {
+    animation: none;
+  }
+  .echo {
+    display: none;
+  }
+}
+
+:global(.heroPaused) .base,
+:global(.heroPaused) .echo,
+:global(.heroPaused) .scan,
+:global(.heroPaused) .flicker {
+  animation-play-state: paused;
+}
+
+@media (max-width: 700px) {
+  .stage {
+    right: -25%;
+  }
+}
